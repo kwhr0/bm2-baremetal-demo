@@ -42,8 +42,9 @@ all: a.bin
 ifeq ($(CC),sdcc)
 a.bin: $(OBJS)
 	$(CC) -mmc6800 --no-std-crt0 --code-loc 0x$(START) --data-loc 0xd4 \
-		--stack-loc 0xafff $(LDFLAGS) -o a.s19 $^
-	objcopy -I srec -O binary a.s19 $@
+		--stack-loc 0xe7ff $(LDFLAGS) -o a.s19 $^
+	sdobjcopy -I srec -O binary a.s19 $@
+	f9dasm -$(MPU) -offset $(START) a.bin > a.lst
 
 %.rel: %.c
 	$(CC) $(CPPFLAGS) $(CFLAGS) -c -o $@ $<
